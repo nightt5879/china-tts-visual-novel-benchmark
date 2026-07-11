@@ -15,8 +15,8 @@ Unlike generic TTS demos, this project asks a production question: can a model m
 - 48 real API-generated audio samples
 - A different anonymous A–H order for every scene
 - Mandatory top-three voting per scene
-- A 3/2/1 point leaderboard revealed after all scenes are completed
-- Generation-time measurements
+- A public 3/2/1 community leaderboard visible immediately, plus a personal leaderboard after completion
+- Generation latency hidden during blind listening to avoid quality-by-latency guessing
 - Pricing cards, normalized cost bars, billing caveats, and official sources
 - Local personal voting with JSON export
 - Optional anonymous community totals: participant count, valid scene ballots, and a 3/2/1 leaderboard
@@ -55,7 +55,7 @@ Windows users can double-click `配置API密钥.cmd`, then `生成视觉小说�
 
 ## Community voting
 
-The hosted version can submit each scene's top three anonymously to a shared leaderboard. The latest submission from the same browser and scene replaces its previous ballot. Community results are hidden until the listener finishes all six scenes, protecting the blind-test flow.
+The hosted version can submit each scene's top three anonymously to a shared leaderboard. The latest submission from the same browser and scene replaces its previous ballot. Community results are visible immediately; because A–H is independently shuffled per scene, the model ranking does not directly reveal the identity of the current audio choices. The personal leaderboard is generated after all six scenes are completed.
 
 The feature does not collect names, accounts, IP addresses, or browser fingerprints. A random UUID is stored only in browser `localStorage`. Because voting is open and requires no login, it cannot fully prevent deliberate ballot manipulation; treat the result as a community signal, not rigorous statistics.
 
@@ -77,6 +77,8 @@ Anonymous letters are reshuffled per scene. A listener awards first, second, and
 ## Pricing notes
 
 Pricing changes frequently and uses incompatible billing units. The site stores a dated snapshot and links to official sources. Character prices are normalized where reasonable; request-based or promotional pricing is explicitly labeled as an estimate. Do not use the chart as a procurement quote.
+
+Xiaomi currently lists MiMo V2.5 TTS as free for a limited time and has not published a permanent TTS rate. The site labels `CNY 1.5–3.5 / 10k characters` as a non-official forecast and uses only the CNY 2.5 midpoint in the bar chart. The range is informed by public mainland-China prices for Qwen3-TTS, MiniMax Speech, and Tencent large-model voices; it is not a Xiaomi commitment.
 
 ## Repository structure
 
