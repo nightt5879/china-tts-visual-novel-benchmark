@@ -35,9 +35,10 @@
       "name": "小米 MiMo",
       "model": "MiMo V2.5 TTS",
       "audioExt": "wav",
-      "priceValue": 0,
-      "price": "当前限时免费",
-      "priceBasis": "正式价尚未公布",
+      "priceValue": 2.5,
+      "price": "预估 ¥1.5–3.5 / 万字符",
+      "priceBasis": "官方仍限时免费；参考国内同类 API 公开价估算，柱状图采用中位值 ¥2.5，非官方报价",
+      "priceEstimate": true,
       "promptMode": "自然语言导演指令",
       "promptLevel": 3,
       "source": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
@@ -103,68 +104,6 @@
       "source": "https://www.xfyun.cn/services/smart-tts"
     }
   ],
-  "timings": {
-    "restrained-confession": {
-      "minimax": 1454,
-      "doubao": 1786,
-      "mimo": 3247,
-      "stepaudio": 4629,
-      "qwen3": 5731,
-      "tencent": 2039,
-      "baidu": 1826,
-      "iflytek": 5638
-    },
-    "controlled-threat": {
-      "minimax": 1674,
-      "doubao": 1539,
-      "mimo": 5070,
-      "stepaudio": 4413,
-      "qwen3": 5665,
-      "tencent": 1840,
-      "baidu": 2079,
-      "iflytek": 4714
-    },
-    "grief-break": {
-      "minimax": 1537,
-      "doubao": 1632,
-      "mimo": 5238,
-      "stepaudio": 4855,
-      "qwen3": 6676,
-      "tencent": 1623,
-      "baidu": 2257,
-      "iflytek": 5352
-    },
-    "protective-promise": {
-      "minimax": 1737,
-      "doubao": 2236,
-      "mimo": 3215,
-      "stepaudio": 4671,
-      "qwen3": 5951,
-      "tencent": 2140,
-      "baidu": 1924,
-      "iflytek": 5570
-    },
-    "playful-rival": {
-      "minimax": 1698,
-      "doubao": 1659,
-      "mimo": 4725,
-      "stepaudio": 5690,
-      "qwen3": 5981,
-      "tencent": 1934,
-      "baidu": 2169,
-      "iflytek": 6342
-    },
-    "noir-narration": {
-      "minimax": 2075,
-      "doubao": 1748,
-      "mimo": 5888,
-      "stepaudio": 5510,
-      "qwen3": 5630,
-      "tencent": 2139,
-      "baidu": 2765,
-      "iflytek": 6880
-    }
-  },
   "scenes": [
     {
       "id": "restrained-confession",

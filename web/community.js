@@ -15,10 +15,6 @@
   let loading = false;
   let loaded = false;
 
-  function hasCompletedBenchmark() {
-    return app.data.scenes.every(app.sceneDone);
-  }
-
   function setStatus(message, state = "idle") {
     status.textContent = message;
     status.dataset.state = state;
@@ -86,11 +82,6 @@
     return true;
   }
 
-  async function syncAllCompletedScenes() {
-    const completed = app.data.scenes.filter(app.sceneDone);
-    await Promise.all(completed.map((scene) => submitScene(scene, app.ranksFor(scene))));
-  }
-
   function renderRows(rows) {
     const sorted = rows
       .map((row) => ({ ...row, score: Number(row.score), first_votes: Number(row.first_votes), second_votes: Number(row.second_votes), third_votes: Number(row.third_votes) }))
@@ -127,12 +118,6 @@
   }
 
   async function refresh(force = false) {
-    if (!hasCompletedBenchmark()) {
-      board.classList.remove("show");
-      board.innerHTML = "";
-      setStatus("先完成自己的六场盲测，社区结果随后揭晓，避免影响判断。", "locked");
-      return;
-    }
     if (!enabled) {
       board.classList.remove("show");
       setStatus("社区累计计票尚未连接；本地盲测和个人总榜不受影响。", "disabled");
@@ -142,9 +127,8 @@
 
     loading = true;
     refreshButton.disabled = true;
-    setStatus("正在同步你的六场排名并读取社区累计结果……", "loading");
+    setStatus("正在读取社区累计结果……", "loading");
     try {
-      await syncAllCompletedScenes();
       const rows = await rpc("get_community_vote_summary");
       renderRows(Array.isArray(rows) ? rows : []);
       loaded = true;
