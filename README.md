@@ -1,0 +1,94 @@
+# China TTS Visual Novel Benchmark
+
+[简体中文](README.zh-CN.md) · English
+
+An open, playable blind-listening benchmark for commercial Chinese text-to-speech APIs, specialized for visual novels, narrative games, audio drama, and character-driven applications.
+
+**[Launch the online benchmark](https://nightt5879.github.io/china-tts-visual-novel-benchmark/)**
+
+Unlike generic TTS demos, this project asks a production question: can a model make a character feel alive? The benchmark covers restrained confession, controlled threat, grief, urgent protection, playful rivalry, and noir narration. Every scene uses a concrete director prompt and gender-matched voices.
+
+## What is included
+
+- 8 commercial APIs available to developers in China
+- 6 visual-novel scenes: three female and three male roles
+- 48 real API-generated audio samples
+- A different anonymous A–H order for every scene
+- Mandatory top-three voting per scene
+- A 3/2/1 point leaderboard revealed after all scenes are completed
+- Generation-time measurements
+- Pricing cards, normalized cost bars, billing caveats, and official sources
+- Local-only voting with JSON export; no backend or analytics
+
+## Providers tested
+
+| Provider | Model / capability | Direction control used in this run |
+|---|---|---|
+| MiniMax | Speech 2.8 HD | matched voice + emotion enum |
+| Volcengine / Doubao | TTS 2.0 Expressive | `context_texts` director prompt |
+| Xiaomi MiMo | MiMo V2.5 TTS | natural-language instruction |
+| StepFun | StepAudio 2.5 TTS | global instruction |
+| Alibaba Model Studio | Qwen3-TTS Instruct Flash | instructions + prompt optimization |
+| Tencent Cloud | Super-Natural TTS voice | matched role voice + base prosody |
+| Baidu AI Cloud | large-model voice library | matched voice + emotion label |
+| iFlytek | Super-Human TTS | matched role voice + oral/prosody settings |
+
+This benchmark compares the practical product surface, not only model weights. Voice libraries, API ergonomics, prompt support, billing, and latency are all part of the actual developer experience.
+
+## Run locally
+
+The easiest path is to download the repository and open `docs/index.html`. No server is required.
+
+To regenerate audio with your own accounts:
+
+```bash
+npm install
+cp .env.example .env.local
+# Fill .env.local locally. Never commit it.
+npm run generate
+npm run build:site
+npm run check
+```
+
+Windows users can double-click `配置API密钥.cmd`, then `生成视觉小说盲测.cmd`.
+
+## Benchmark method
+
+Each scene defines:
+
+1. role, age range, and gender;
+2. identical spoken text;
+3. a director prompt describing subtext, breath, pauses, emotional arc, and forbidden failure modes;
+4. the closest available gender-matched stock voice for each provider.
+
+Natural-language direction is passed only where the tested API supports it. Other providers receive the closest available emotion tag or prosody settings. The website discloses this distinction instead of pretending that all APIs expose identical controls.
+
+Anonymous letters are reshuffled per scene. A listener awards first, second, and third place; the final ranking uses 3, 2, and 1 point respectively. Votes remain in browser `localStorage` and can be exported as JSON.
+
+## Pricing notes
+
+Pricing changes frequently and uses incompatible billing units. The site stores a dated snapshot and links to official sources. Character prices are normalized where reasonable; request-based or promotional pricing is explicitly labeled as an estimate. Do not use the chart as a procurement quote.
+
+## Repository structure
+
+```text
+benchmark/   scene scripts, prompts, provider and price metadata
+runner/      API adapters and batch generation orchestration
+scripts/     local credential setup, site builder, public safety check
+docs/        static GitHub Pages site and generated audio
+```
+
+## Responsible use
+
+- Do not clone or imitate a real person's voice without permission.
+- Follow each provider's terms, disclosure requirements, and applicable law.
+- Never commit credentials or private samples.
+- AI-generated audio may contain errors and should be reviewed before production use.
+
+## Contributing
+
+Corrections and new providers are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and run `npm run check` before opening a pull request.
+
+## License
+
+Code and benchmark metadata are available under the [MIT License](LICENSE). Generated audio remains subject to the relevant providers' terms and should be treated as benchmark material, not as a standalone voice asset library.

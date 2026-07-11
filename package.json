@@ -1,0 +1,19 @@
+{
+  "name": "china-tts-visual-novel-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A blind listening benchmark for Chinese commercial TTS APIs, specialized for visual novels.",
+  "scripts": {
+    "generate": "node runner/generate-visual-novel.mjs",
+    "generate:scene": "node runner/generate-visual-novel.mjs",
+    "build:site": "node scripts/build-offline-report.mjs",
+    "check": "node scripts/check-public.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "视觉小说中文 TTS 盲测",
+    "subtitle": "角色张力、情绪弧线、潜台词与叙事氛围",
+    "version": "VN BENCH / 2026.07",
+    "priceSnapshot": "2026-07-11"
+  },
+  "providers": [
+    { "id": "minimax", "name": "MiniMax", "model": "Speech 2.8 HD", "audioExt": "mp3", "priceValue": 3.5, "price": "¥3.5 / 万字符", "priceBasis": "同步 T2A 按量价", "promptMode": "音色 + 情绪枚举", "promptLevel": 2, "source": "https://platform.minimaxi.com/docs/guides/pricing-paygo" },
+    { "id": "doubao", "name": "豆包语音", "model": "TTS 2.0 Expressive", "audioExt": "mp3", "priceValue": 5, "price": "¥5 / 万字符", "priceBasis": "方舟语音模型公开价", "promptMode": "context_texts + Expressive", "promptLevel": 3, "source": "https://www.volcengine.com/product/ark" },
+    { "id": "mimo", "name": "小米 MiMo", "model": "MiMo V2.5 TTS", "audioExt": "wav", "priceValue": 0, "price": "当前限时免费", "priceBasis": "正式价尚未公布", "promptMode": "自然语言导演指令", "promptLevel": 3, "source": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go" },
+    { "id": "stepaudio", "name": "阶跃星辰", "model": "StepAudio 2.5 TTS", "audioExt": "mp3", "priceValue": 5.8, "price": "¥5.8 / 万字符", "priceBasis": "按量价", "promptMode": "Global + Inline Context", "promptLevel": 3, "source": "https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts" },
+    { "id": "qwen3", "name": "阿里云百炼", "model": "Qwen3-TTS Instruct Flash", "audioExt": "wav", "priceValue": 0.8, "price": "¥0.8 / 万字符", "priceBasis": "输入字符计费，输出免费", "promptMode": "instructions + 自动优化", "promptLevel": 3, "source": "https://help.aliyun.com/en/model-studio/model-pricing" },
+    { "id": "tencent", "name": "腾讯云", "model": "超自然大模型音色", "audioExt": "mp3", "priceValue": 6.5, "price": "¥6.5 / 万字符", "priceBasis": "低用量后付费；10万字包为¥6/万字", "promptMode": "角色音色 + 基础参数", "promptLevel": 1, "source": "https://cloud.tencent.com/document/product/1073/34112" },
+    { "id": "baidu", "name": "百度智能云", "model": "大模型音库", "audioExt": "mp3", "priceValue": 0.67, "price": "约 ¥0.67 / 万字", "priceBasis": "按¥4/千次、60字/次折算；实际按请求计费", "promptMode": "情绪标签", "promptLevel": 2, "source": "https://cloud.baidu.com/doc/SPEECH/s/Ql9misjot" },
+    { "id": "iflytek", "name": "科大讯飞", "model": "超拟人语音合成", "audioExt": "mp3", "priceValue": 0.92, "price": "促销约 ¥0.92 / 万字符", "priceBasis": "活动套餐折算，非固定按量价", "promptMode": "口语化参数 + 角色音色", "promptLevel": 2, "source": "https://www.xfyun.cn/services/smart-tts" }
+  ],
+  "timings": {
+    "restrained-confession": { "minimax": 1454, "doubao": 1786, "mimo": 3247, "stepaudio": 4629, "qwen3": 5731, "tencent": 2039, "baidu": 1826, "iflytek": 5638 },
+    "controlled-threat": { "minimax": 1674, "doubao": 1539, "mimo": 5070, "stepaudio": 4413, "qwen3": 5665, "tencent": 1840, "baidu": 2079, "iflytek": 4714 },
+    "grief-break": { "minimax": 1537, "doubao": 1632, "mimo": 5238, "stepaudio": 4855, "qwen3": 6676, "tencent": 1623, "baidu": 2257, "iflytek": 5352 },
+    "protective-promise": { "minimax": 1737, "doubao": 2236, "mimo": 3215, "stepaudio": 4671, "qwen3": 5951, "tencent": 2140, "baidu": 1924, "iflytek": 5570 },
+    "playful-rival": { "minimax": 1698, "doubao": 1659, "mimo": 4725, "stepaudio": 5690, "qwen3": 5981, "tencent": 1934, "baidu": 2169, "iflytek": 6342 },
+    "noir-narration": { "minimax": 2075, "doubao": 1748, "mimo": 5888, "stepaudio": 5510, "qwen3": 5630, "tencent": 2139, "baidu": 2765, "iflytek": 6880 }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "title": "视觉小说中文 TTS 盲测",
+    "subtitle": "角色张力、情绪弧线、潜台词与叙事氛围",
+    "version": "VN BENCH / 2026.07",
+    "priceSnapshot": "2026-07-11"
+  },
+  "providers": [
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "model": "Speech 2.8 HD",
+      "audioExt": "mp3",
+      "priceValue": 3.5,
+      "price": "¥3.5 / 万字符",
+      "priceBasis": "同步 T2A 按量价",
+      "promptMode": "音色 + 情绪枚举",
+      "promptLevel": 2,
+      "source": "https://platform.minimaxi.com/docs/guides/pricing-paygo"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包语音",
+      "model": "TTS 2.0 Expressive",
+      "audioExt": "mp3",
+      "priceValue": 5,
+      "price": "¥5 / 万字符",
+      "priceBasis": "方舟语音模型公开价",
+      "promptMode": "context_texts + Expressive",
+      "promptLevel": 3,
+      "source": "https://www.volcengine.com/product/ark"
+    },
+    {
+      "id": "mimo",
+      "name": "小米 MiMo",
+      "model": "MiMo V2.5 TTS",
+      "audioExt": "wav",
+      "priceValue": 0,
+      "price": "当前限时免费",
+      "priceBasis": "正式价尚未公布",
+      "promptMode": "自然语言导演指令",
+      "promptLevel": 3,
+      "source": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
+    },
+    {
+      "id": "stepaudio",
+      "name": "阶跃星辰",
+      "model": "StepAudio 2.5 TTS",
+      "audioExt": "mp3",
+      "priceValue": 5.8,
+      "price": "¥5.8 / 万字符",
+      "priceBasis": "按量价",
+      "promptMode": "Global + Inline Context",
+      "promptLevel": 3,
+      "source": "https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts"
+    },
+    {
+      "id": "qwen3",
+      "name": "阿里云百炼",
+      "model": "Qwen3-TTS Instruct Flash",
+      "audioExt": "wav",
+      "priceValue": 0.8,
+      "price": "¥0.8 / 万字符",
+      "priceBasis": "输入字符计费，输出免费",
+      "promptMode": "instructions + 自动优化",
+      "promptLevel": 3,
+      "source": "https://help.aliyun.com/en/model-studio/model-pricing"
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯云",
+      "model": "超自然大模型音色",
+      "audioExt": "mp3",
+      "priceValue": 6.5,
+      "price": "¥6.5 / 万字符",
+      "priceBasis": "低用量后付费；10万字包为¥6/万字",
+      "promptMode": "角色音色 + 基础参数",
+      "promptLevel": 1,
+      "source": "https://cloud.tencent.com/document/product/1073/34112"
+    },
+    {
+      "id": "baidu",
+      "name": "百度智能云",
+      "model": "大模型音库",
+      "audioExt": "mp3",
+      "priceValue": 0.67,
+      "price": "约 ¥0.67 / 万字",
+      "priceBasis": "按¥4/千次、60字/次折算；实际按请求计费",
+      "promptMode": "情绪标签",
+      "promptLevel": 2,
+      "source": "https://cloud.baidu.com/doc/SPEECH/s/Ql9misjot"
+    },
+    {
+      "id": "iflytek",
+      "name": "科大讯飞",
+      "model": "超拟人语音合成",
+      "audioExt": "mp3",
+      "priceValue": 0.92,
+      "price": "促销约 ¥0.92 / 万字符",
+      "priceBasis": "活动套餐折算，非固定按量价",
+      "promptMode": "口语化参数 + 角色音色",
+      "promptLevel": 2,
+      "source": "https://www.xfyun.cn/services/smart-tts"
+    }
+  ],
+  "timings": {
+    "restrained-confession": {
+      "minimax": 1454,
+      "doubao": 1786,
+      "mimo": 3247,
+      "stepaudio": 4629,
+      "qwen3": 5731,
+      "tencent": 2039,
+      "baidu": 1826,
+      "iflytek": 5638
+    },
+    "controlled-threat": {
+      "minimax": 1674,
+      "doubao": 1539,
+      "mimo": 5070,
+      "stepaudio": 4413,
+      "qwen3": 5665,
+      "tencent": 1840,
+      "baidu": 2079,
+      "iflytek": 4714
+    },
+    "grief-break": {
+      "minimax": 1537,
+      "doubao": 1632,
+      "mimo": 5238,
+      "stepaudio": 4855,
+      "qwen3": 6676,
+      "tencent": 1623,
+      "baidu": 2257,
+      "iflytek": 5352
+    },
+    "protective-promise": {
+      "minimax": 1737,
+      "doubao": 2236,
+      "mimo": 3215,
+      "stepaudio": 4671,
+      "qwen3": 5951,
+      "tencent": 2140,
+      "baidu": 1924,
+      "iflytek": 5570
+    },
+    "playful-rival": {
+      "minimax": 1698,
+      "doubao": 1659,
+      "mimo": 4725,
+      "stepaudio": 5690,
+      "qwen3": 5981,
+      "tencent": 1934,
+      "baidu": 2169,
+      "iflytek": 6342
+    },
+    "noir-narration": {
+      "minimax": 2075,
+      "doubao": 1748,
+      "mimo": 5888,
+      "stepaudio": 5510,
+      "qwen3": 5630,
+      "tencent": 2139,
+      "baidu": 2765,
+      "iflytek": 6880
+    }
+  },
+  "scenes": [
+    {
+      "id": "restrained-confession",
+      "title": "雨夜告白",
+      "role": "女主角 · 22岁",
+      "gender": "female",
+      "emotion": "happy",
+      "text": "我不是来送伞的。只是……走到楼下的时候，忽然很想见你。你不用现在回答；让我在这里，再陪你听一会儿雨，好吗？",
+      "direction": "年轻女性，雨夜久别重逢。开头故作平静，‘只是’后短暂停顿，承认想见他时有轻微颤音和释然；结尾压低音量，温柔试探，不要撒娇，不要播音腔。",
+      "blindOrder": [
+        "qwen3",
+        "mimo",
+        "doubao",
+        "baidu",
+        "minimax",
+        "tencent",
+        "stepaudio",
+        "iflytek"
+      ]
+    },
+    {
+      "id": "controlled-threat",
+      "title": "棋局威胁",
+      "role": "反派 · 35岁男性",
+      "gender": "male",
+      "emotion": "angry",
+      "text": "把手从抽屉里拿出来。很好。现在看着我——你还有一次机会，告诉我钥匙在哪儿。别急着撒谎，我今晚很有耐心。",
+      "direction": "成年男性反派，近距离、低声、克制的威胁。绝不吼叫；‘很好’带冷淡肯定，破折号后加重压迫，最后一句放慢并带若有若无的笑意。",
+      "blindOrder": [
+        "mimo",
+        "stepaudio",
+        "doubao",
+        "baidu",
+        "iflytek",
+        "qwen3",
+        "minimax",
+        "tencent"
+      ]
+    },
+    {
+      "id": "grief-break",
+      "title": "迟到的诀别",
+      "role": "女主角 · 28岁",
+      "gender": "female",
+      "emotion": "sad",
+      "text": "你说过会回来的。我把灯留了一夜，又一夜……可他们只带回了你的徽章。你看，我连哭都不敢太大声，怕你找不到回家的路。",
+      "direction": "成年女性面对爱人遗物，极力维持体面但逐步崩溃。第一句是压住的责问，省略号处长停顿；后半段气息发颤，最后不是嚎哭，而是几乎说不下去。",
+      "blindOrder": [
+        "minimax",
+        "mimo",
+        "baidu",
+        "doubao",
+        "tencent",
+        "iflytek",
+        "qwen3",
+        "stepaudio"
+      ]
+    },
+    {
+      "id": "protective-promise",
+      "title": "废墟中的承诺",
+      "role": "男主角 · 26岁",
+      "gender": "male",
+      "emotion": "fear",
+      "text": "听着，出口就在前面。别看后面，抓紧我的手。等数到三，我们一起跑——不是你跟着我，是我们一起。明白了吗？一、二……三！",
+      "direction": "年轻男性在危险中保护同伴。呼吸急促但头脑清醒，短句有行动力；强调‘我们一起’，数数前蓄力，最后的‘三’爆发但不能失真或变成广告喊麦。",
+      "blindOrder": [
+        "minimax",
+        "tencent",
+        "qwen3",
+        "stepaudio",
+        "mimo",
+        "baidu",
+        "iflytek",
+        "doubao"
+      ]
+    },
+    {
+      "id": "playful-rival",
+      "title": "宿敌的邀约",
+      "role": "少女宿敌 · 19岁",
+      "gender": "female",
+      "emotion": "happy",
+      "text": "就这点本事？我可是特意推掉了晚宴，才来陪你浪费时间的。明晚九点，钟楼顶层——赢了我，秘密归你；输了，就请我喝一个月的咖啡。",
+      "direction": "聪明自信的年轻女性宿敌，嘴硬、轻快、带一点欣赏。第一句挑衅，‘特意’略加重，条件句节奏利落；结尾不是恶意嘲讽，而是藏着期待的笑。",
+      "blindOrder": [
+        "qwen3",
+        "stepaudio",
+        "mimo",
+        "baidu",
+        "doubao",
+        "minimax",
+        "tencent",
+        "iflytek"
+      ]
+    },
+    {
+      "id": "noir-narration",
+      "title": "悬疑旁白",
+      "role": "男旁白 · 40岁",
+      "gender": "male",
+      "emotion": "neutral",
+      "text": "凌晨两点十七分，最后一班地铁驶离月台。监控里，穿红衣的女人始终背对镜头。三分钟后，画面闪了一下——她不见了；而空椅上，多了一把还在滴水的伞。",
+      "direction": "成熟男性黑色悬疑旁白，低沉、冷静、画面感强。时间信息清晰但不新闻播报；破折号前制造悬念，最后半句放慢，留出寒意和余韵。",
+      "blindOrder": [
+        "iflytek",
+        "stepaudio",
+        "baidu",
+        "doubao",
+        "minimax",
+        "tencent",
+        "mimo",
+        "qwen3"
+      ]
+    }
+  ]
+}
