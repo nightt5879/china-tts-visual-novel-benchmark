@@ -8,6 +8,7 @@
     "generate": "node runner/generate-visual-novel.mjs",
     "generate:scene": "node runner/generate-visual-novel.mjs",
     "build:site": "node scripts/build-offline-report.mjs",
+    "build:community-config": "node scripts/write-community-config.mjs",
     "check": "node scripts/check-public.mjs"
   },
   "engines": {
