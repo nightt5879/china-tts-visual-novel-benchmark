@@ -135,7 +135,59 @@ as $$
   order by score desc, first_votes desc, p.provider_id;
 $$;
 
+drop function if exists public.get_community_scene_summary();
+create function public.get_community_scene_summary()
+returns table (
+  scene_id text,
+  provider_id text,
+  first_votes bigint,
+  second_votes bigint,
+  third_votes bigint,
+  score bigint
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with scene_list(scene_id) as (
+    values ('restrained-confession'), ('controlled-threat'), ('grief-break'),
+           ('protective-promise'), ('playful-rival'), ('noir-narration')
+  ),
+  provider_list(provider_id) as (
+    values ('minimax'), ('doubao'), ('mimo'), ('stepaudio'),
+           ('qwen3'), ('tencent'), ('baidu'), ('iflytek')
+  )
+  select
+    s.scene_id,
+    p.provider_id,
+    count(*) filter (where b.first_provider = p.provider_id)::bigint as first_votes,
+    count(*) filter (where b.second_provider = p.provider_id)::bigint as second_votes,
+    count(*) filter (where b.third_provider = p.provider_id)::bigint as third_votes,
+    coalesce(sum(
+      case
+        when b.first_provider = p.provider_id then 3
+        when b.second_provider = p.provider_id then 2
+        when b.third_provider = p.provider_id then 1
+        else 0
+      end
+    ), 0)::bigint as score
+  from scene_list s
+  cross join provider_list p
+  left join public.community_ballots b
+    on b.scene_id = s.scene_id
+    and (
+      b.first_provider = p.provider_id
+      or b.second_provider = p.provider_id
+      or b.third_provider = p.provider_id
+    )
+  group by s.scene_id, p.provider_id
+  order by s.scene_id, score desc, first_votes desc, p.provider_id;
+$$;
+
 revoke execute on function public.submit_community_ballot(uuid, text, text, text, text) from public, anon, authenticated;
 revoke execute on function public.get_community_vote_summary() from public, anon, authenticated;
+revoke execute on function public.get_community_scene_summary() from public, anon, authenticated;
 grant execute on function public.submit_community_ballot(uuid, text, text, text, text) to anon, authenticated;
 grant execute on function public.get_community_vote_summary() to anon, authenticated;
+grant execute on function public.get_community_scene_summary() to anon, authenticated;

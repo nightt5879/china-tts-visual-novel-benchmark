@@ -13,9 +13,11 @@ Unlike generic TTS demos, this project asks a production question: can a model m
 - 8 commercial APIs available to developers in China
 - 6 visual-novel scenes: three female and three male roles
 - 48 real API-generated audio samples
-- A different anonymous A–H order for every scene
+- A stable, independently shuffled anonymous A–H order for every visitor and scene
 - Mandatory top-three voting per scene
 - A public 3/2/1 community leaderboard visible immediately, plus a personal leaderboard after completion
+- Post-test scene-by-scene reveal with the selected provider, model, anonymous letter, and replayable audio
+- Post-test community highlights for the most-awarded clips and representative work from leading models
 - Generation latency hidden during blind listening to avoid quality-by-latency guessing
 - Pricing cards, normalized cost bars, billing caveats, and official sources
 - Local personal voting with JSON export
@@ -55,7 +57,7 @@ Windows users can double-click `配置API密钥.cmd`, then `生成视觉小说�
 
 ## Community voting
 
-The hosted version can submit each scene's top three anonymously to a shared leaderboard. The latest submission from the same browser and scene replaces its previous ballot. Community results are visible immediately; because A–H is independently shuffled per scene, the model ranking does not directly reveal the identity of the current audio choices. The personal leaderboard is generated after all six scenes are completed.
+The hosted version can submit each scene's top three anonymously to a shared leaderboard. The latest submission from the same browser and scene replaces its previous ballot. Community results are visible immediately; each browser receives its own stable shuffle, so the model ranking does not reveal the identity of the current audio choices. After all six scenes, the site reveals the listener's choices scene by scene and unlocks replayable community highlights.
 
 The feature does not collect names, accounts, IP addresses, or browser fingerprints. A random UUID is stored only in browser `localStorage`. Because voting is open and requires no login, it cannot fully prevent deliberate ballot manipulation; treat the result as a community signal, not rigorous statistics.
 
@@ -72,7 +74,7 @@ Each scene defines:
 
 Natural-language direction is passed only where the tested API supports it. Other providers receive the closest available emotion tag or prosody settings. The website discloses this distinction instead of pretending that all APIs expose identical controls.
 
-Anonymous letters are reshuffled per scene. A listener awards first, second, and third place; the final ranking uses 3, 2, and 1 point respectively. Votes remain in browser `localStorage` and can be exported as JSON.
+Anonymous letters are shuffled with browser cryptographic randomness, stored locally, and kept stable across reloads. Different visitors therefore normally see different letters for the same provider. A listener awards first, second, and third place; the final ranking uses 3, 2, and 1 point respectively. Votes and shuffle orders remain in browser `localStorage` and can be exported as JSON.
 
 ## Pricing notes
 
