@@ -97,7 +97,7 @@
       const provider = app.provider(row.provider_id);
       if (!provider) return "";
       const width = Math.max((row.score / max) * 100, row.score ? 3 : 0);
-      return `<article class="community-card ${index < 3 ? "top" : ""}"><span class="community-rank">#${index + 1}</span><h3>${provider.name}</h3><small>${provider.model}</small><strong>${row.score} 分</strong><p>第一 ${row.first_votes} · 第二 ${row.second_votes} · 第三 ${row.third_votes}</p><div class="community-line"><i style="width:${width}%"></i></div></article>`;
+      return `<article class="community-card ${index < 3 ? "podium" : ""}"><span class="community-rank">#${index + 1}</span><h3>${provider.name}</h3><small>${provider.model}</small><strong>${row.score} 分</strong><p>第一 ${row.first_votes} · 第二 ${row.second_votes} · 第三 ${row.third_votes}</p><div class="community-line"><i style="width:${width}%"></i></div></article>`;
     }).join("");
     board.classList.add("show");
   }
