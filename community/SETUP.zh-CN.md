@@ -12,14 +12,20 @@ SQL 会创建一张禁止前端直接访问的票表，以及两个受限函数�
 
 ## 2. 找到两个公开配置值
 
-在项目的 **Connect** 对话框或 **Settings → API Keys** 中复制：
+在项目的 **Connect → Framework** 对话框中找到 `.env.local` 代码框，点击代码框后按 `Ctrl+A`、`Ctrl+C`。其中包含：
 
 - Project URL，例如 `https://xxxx.supabase.co`
 - Publishable Key，必须以 `sb_publishable_` 开头
 
 ## 3. 配置 GitHub Pages
 
-Windows 下双击仓库根目录的 `配置社区投票.cmd`，依次粘贴 Project URL 和 Publishable Key。脚本会把它们写进 GitHub Actions Secrets 并触发 Pages 部署。
+Windows 下双击仓库根目录的 `配置社区投票.cmd`。脚本会自动从剪贴板识别这两个值，并完成三件事：
+
+1. 写入被 Git 忽略的本地 `.community.local.env`；
+2. 生成本地 `docs/community-config.js`，让本地 HTML 也能连接社区榜；
+3. 写入 GitHub Actions Secrets 并触发 Pages 部署。
+
+如果剪贴板没有完整的两行，脚本才会退回到逐项输入模式。
 
 也可以手动在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中创建：
 
