@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -88,6 +88,11 @@ await writeFile(resolve(outDir, "index.html"), html, "utf8");
 await writeFile(resolve(outDir, "data", "visual-novel-report.json"), JSON.stringify(data, null, 2), "utf8");
 await copyFile(resolve(root, "web", "community.css"), resolve(outDir, "community.css"));
 await copyFile(resolve(root, "web", "community.js"), resolve(outDir, "community.js"));
+try {
+  await access(resolve(outDir, "community-config.js"));
+} catch {
+  await writeFile(resolve(outDir, "community-config.js"), 'window.COMMUNITY_VOTE_CONFIG = Object.freeze({"supabaseUrl":"","supabasePublishableKey":""});\n', "utf8");
+}
 await writeFile(resolve(outDir, "README.txt"), [
   "视觉小说中文 TTS 盲测",
   "",

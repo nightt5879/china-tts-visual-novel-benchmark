@@ -5,3 +5,5 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+.community.local.env
+docs/community-config.js
