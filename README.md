@@ -18,7 +18,8 @@ Unlike generic TTS demos, this project asks a production question: can a model m
 - A 3/2/1 point leaderboard revealed after all scenes are completed
 - Generation-time measurements
 - Pricing cards, normalized cost bars, billing caveats, and official sources
-- Local-only voting with JSON export; no backend or analytics
+- Local personal voting with JSON export
+- Optional anonymous community totals: participant count, valid scene ballots, and a 3/2/1 leaderboard
 
 ## Providers tested
 
@@ -52,6 +53,14 @@ npm run check
 
 Windows users can double-click `配置API密钥.cmd`, then `生成视觉小说盲测.cmd`.
 
+## Community voting
+
+The hosted version can submit each scene's top three anonymously to a shared leaderboard. The latest submission from the same browser and scene replaces its previous ballot. Community results are hidden until the listener finishes all six scenes, protecting the blind-test flow.
+
+The feature does not collect names, accounts, IP addresses, or browser fingerprints. A random UUID is stored only in browser `localStorage`. Because voting is open and requires no login, it cannot fully prevent deliberate ballot manipulation; treat the result as a community signal, not rigorous statistics.
+
+Maintainers can connect a Supabase Free Plan project using the [five-minute Chinese setup guide](community/SETUP.zh-CN.md). After running the database SQL, Windows users can double-click `配置社区投票.cmd` to configure GitHub Pages.
+
 ## Benchmark method
 
 Each scene defines:
@@ -73,9 +82,11 @@ Pricing changes frequently and uses incompatible billing units. The site stores 
 
 ```text
 benchmark/   scene scripts, prompts, provider and price metadata
+community/   community-vote SQL and setup guide
 runner/      API adapters and batch generation orchestration
 scripts/     local credential setup, site builder, public safety check
 docs/        static GitHub Pages site and generated audio
+web/         community leaderboard front-end source
 ```
 
 ## Responsible use

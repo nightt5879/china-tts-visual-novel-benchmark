@@ -11,8 +11,8 @@ for (const scene of scenes) for (const file of providers) {
 }
 if (missing.length) throw new Error(`Missing or empty audio:\n${missing.join("\n")}`);
 
-const textFiles = ["README.md", "README.zh-CN.md", "CONTRIBUTING.md", "SECURITY.md", "docs/index.html", "benchmark/visual-novel-report.json"];
-const secretPatterns = [/sk-[A-Za-z0-9_-]{16,}/, /Bearer\s+[A-Za-z0-9._~-]{16,}/i, /(API_KEY|SECRET_KEY|ACCESS_TOKEN)\s*=\s*\S+/];
+const textFiles = ["README.md", "README.zh-CN.md", "CONTRIBUTING.md", "SECURITY.md", "docs/index.html", "docs/community-config.js", "docs/community.js", "benchmark/visual-novel-report.json"];
+const secretPatterns = [/sk-[A-Za-z0-9_-]{16,}/, /sb_secret_[A-Za-z0-9_-]+/, /Bearer\s+[A-Za-z0-9._~-]{16,}/i, /(API_KEY|SECRET_KEY|ACCESS_TOKEN)\s*=\s*\S+/];
 for (const file of textFiles) {
   const content = fs.readFileSync(path.join(root, file), "utf8");
   for (const pattern of secretPatterns) if (pattern.test(content)) throw new Error(`Potential credential in ${file}`);
