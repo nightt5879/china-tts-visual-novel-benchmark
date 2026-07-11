@@ -6,6 +6,8 @@
   const status = app.q("#communityStatus");
   const board = app.q("#communityBoard");
   const refreshButton = app.q("#refreshCommunity");
+  const insights = app.q("#communityInsights");
+  const insightGrid = app.q("#communityInsightGrid");
   const enabled = Boolean(
     config.supabaseUrl
     && config.supabasePublishableKey
@@ -14,6 +16,7 @@
   const voterKey = "vn-tts-community-voter-v1";
   let loading = false;
   let loaded = false;
+  let leaderboardRows = [];
 
   function setStatus(message, state = "idle") {
     status.textContent = message;
@@ -86,6 +89,7 @@
     const sorted = rows
       .map((row) => ({ ...row, score: Number(row.score), first_votes: Number(row.first_votes), second_votes: Number(row.second_votes), third_votes: Number(row.third_votes) }))
       .sort((a, b) => b.score - a.score || b.first_votes - a.first_votes);
+    leaderboardRows = sorted;
     const first = sorted[0] || {};
     const ballots = Number(first.ballot_count || 0);
     const voters = Number(first.voter_count || 0);
@@ -100,6 +104,44 @@
       return `<article class="community-card ${index < 3 ? "podium" : ""}"><span class="community-rank">#${index + 1}</span><h3>${provider.name}</h3><small>${provider.model}</small><strong>${row.score} 分</strong><p>第一 ${row.first_votes} · 第二 ${row.second_votes} · 第三 ${row.third_votes}</p><div class="community-line"><i style="width:${width}%"></i></div></article>`;
     }).join("");
     board.classList.add("show");
+  }
+
+  function renderSceneInsights(rows) {
+    if (!app.isComplete() || !Array.isArray(rows) || !rows.length) {
+      insights.hidden = true;
+      return;
+    }
+
+    const normalized = rows.map((row) => ({
+      ...row,
+      score: Number(row.score),
+      first_votes: Number(row.first_votes),
+      second_votes: Number(row.second_votes),
+      third_votes: Number(row.third_votes),
+    }));
+    const bestBy = (field) => normalized.slice().sort((a, b) => (
+      b[field] - a[field] || b.score - a.score || b.first_votes - a.first_votes
+    ))[0];
+    const rankHighlights = [
+      { label: "最多第一名", row: bestBy("first_votes"), field: "first_votes", suffix: "次第一" },
+      { label: "最多第二名", row: bestBy("second_votes"), field: "second_votes", suffix: "次第二" },
+      { label: "最多第三名", row: bestBy("third_votes"), field: "third_votes", suffix: "次第三" },
+    ];
+    const representatives = leaderboardRows.slice(0, 4).map((leader, index) => {
+      const row = normalized
+        .filter((item) => item.provider_id === leader.provider_id)
+        .sort((a, b) => b.score - a.score || b.first_votes - a.first_votes)[0];
+      return { label: `总榜 #${index + 1} 代表作`, row, field: "score", suffix: "分" };
+    });
+    const cards = [...rankHighlights, ...representatives].filter((item) => item.row);
+
+    insightGrid.innerHTML = cards.map(({ label, row, field, suffix }) => {
+      const scene = app.data.scenes.find((item) => item.id === row.scene_id);
+      const provider = app.provider(row.provider_id);
+      if (!scene || !provider) return "";
+      return `<article class="insight-card"><span>${label}</span><h5>${provider.name}</h5><small>${provider.model} · ${scene.title}</small><strong>${row[field]} ${suffix}</strong><audio controls preload="none" src="${app.audioPath(scene, provider.id)}"></audio></article>`;
+    }).join("");
+    insights.hidden = false;
   }
 
   async function submit(scene, ranks) {
@@ -131,6 +173,17 @@
     try {
       const rows = await rpc("get_community_vote_summary");
       renderRows(Array.isArray(rows) ? rows : []);
+      if (app.isComplete()) {
+        try {
+          const sceneRows = await rpc("get_community_scene_summary");
+          renderSceneInsights(sceneRows);
+        } catch (error) {
+          console.warn("Community scene replay load failed", error);
+          insights.hidden = true;
+        }
+      } else {
+        insights.hidden = true;
+      }
       loaded = true;
     } catch (error) {
       console.warn("Community ranking load failed", error);
