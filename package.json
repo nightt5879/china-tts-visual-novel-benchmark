@@ -7,7 +7,9 @@
   "scripts": {
     "generate": "node runner/generate-visual-novel.mjs",
     "generate:scene": "node runner/generate-visual-novel.mjs",
-    "build:site": "node scripts/build-offline-report.mjs",
+    "generate:finalists": "node runner/generate-finalists.mjs",
+    "build:site": "node scripts/build-offline-report.mjs && node scripts/build-finalists.mjs",
+    "build:finalists": "node scripts/build-finalists.mjs",
     "build:community-config": "node scripts/write-community-config.mjs",
     "check": "node scripts/check-public.mjs"
   },

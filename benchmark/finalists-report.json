@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "社区前三名再竞技｜中文 TTS 视觉小说盲测",
+    "version": "FINALISTS / 2026.07",
+    "sceneCount": 16,
+    "audioCount": 48,
+    "scoreRule": "第一名 3 分、第二名 2 分、第三名 1 分"
+  },
+  "providers": [
+    {
+      "id": "mimo",
+      "name": "小米 MiMo",
+      "model": "MiMo V2.5 TTS",
+      "audioExt": "wav",
+      "voiceFemale": "冰糖",
+      "voiceMale": "苏打",
+      "control": "assistant 放台词，user 放自然语言导演指令",
+      "source": "https://mimo.mi.com/docs/zh-CN/usage-guide/speech-synthesis"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包语音",
+      "model": "TTS 2.0 Expressive",
+      "audioExt": "mp3",
+      "voiceFemale": "zh_female_vv_uranus_bigtts",
+      "voiceMale": "zh_male_m191_uranus_bigtts",
+      "control": "context_texts 传入自然语言情绪与表演要求",
+      "source": "https://docs.volcengine.com/docs/6561/2298705?lang=zh"
+    },
+    {
+      "id": "stepaudio",
+      "name": "阶跃星辰",
+      "model": "StepAudio 2.5 TTS",
+      "audioExt": "mp3",
+      "voiceFemale": "elegantgentle-female",
+      "voiceMale": "magnetic-voiced-male",
+      "control": "instruction 控制全局，input 内联括号控制局部转折",
+      "source": "https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts"
+    }
+  ],
+  "sources": [
+    {
+      "label": "MiMo 语音合成官方使用指南",
+      "url": "https://mimo.mi.com/docs/zh-CN/usage-guide/speech-synthesis"
+    },
+    {
+      "label": "豆包语音 Prompt / 上下文官方说明",
+      "url": "https://docs.volcengine.com/docs/6561/2298705?lang=zh"
+    },
+    {
+      "label": "StepAudio 2.5 TTS 官方模型指南",
+      "url": "https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts"
+    },
+    {
+      "label": "阶跃语音合成最佳实践与音色列表",
+      "url": "https://platform.stepfun.com/docs/zh/guides/developer/tts"
+    }
+  ]
+}
