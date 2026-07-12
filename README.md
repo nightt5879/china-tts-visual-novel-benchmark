@@ -6,6 +6,8 @@ An open, playable blind-listening benchmark for commercial Chinese text-to-speec
 
 **[Launch the online benchmark](https://nightt5879.github.io/china-tts-visual-novel-benchmark/)**
 
+**[New: community top-three finalists round](https://nightt5879.github.io/china-tts-visual-novel-benchmark/finalists.html)** — Xiaomi MiMo, Doubao, and StepAudio compete again across 16 new scenes and 48 new clips. Each platform receives a carefully adapted prompt through its officially documented control surface. The finalists round has its own community leaderboard, local personal ranking, stable A–C shuffle, and scene-by-scene reveal.
+
 Unlike generic TTS demos, this project asks a production question: can a model make a character feel alive? The benchmark covers restrained confession, controlled threat, grief, urgent protection, playful rivalry, and noir narration. Every scene uses a concrete director prompt and gender-matched voices.
 
 ## What is included
@@ -40,7 +42,7 @@ This benchmark compares the practical product surface, not only model weights. V
 
 ## Run locally
 
-The easiest path is to download the repository and open `docs/index.html`. No server is required.
+The easiest path is to download the repository and open `docs/index.html`. Open `docs/finalists.html` for the top-three second round. No server is required.
 
 To regenerate audio with your own accounts:
 
@@ -49,6 +51,7 @@ npm install
 cp .env.example .env.local
 # Fill .env.local locally. Never commit it.
 npm run generate
+npm run generate:finalists
 npm run build:site
 npm run check
 ```

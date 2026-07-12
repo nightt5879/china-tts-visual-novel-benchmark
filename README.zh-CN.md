@@ -6,6 +6,8 @@
 
 **[在线开始盲测](https://nightt5879.github.io/china-tts-visual-novel-benchmark/)**
 
+**[新增：社区前三名再竞技](https://nightt5879.github.io/china-tts-visual-novel-benchmark/finalists.html)** —— 小米 MiMo、豆包和阶跃星辰进入第二轮，在 16 个全新场景、48 段全新音频中继续匿名对决。每个平台都按照其官方文档支持的控制面适配详细 Prompt；决赛拥有独立社区榜、个人榜、稳定 A–C 洗牌和逐场揭晓。
+
 它不只测试“声音是否好听”，而是试图回答一个更接近生产的问题：模型能不能让角色真正活起来？测试覆盖克制告白、低声威胁、悲伤崩溃、危险救援、宿敌调情和悬疑旁白。每个场景都包含明确的导演 Prompt，并匹配男女角色音色。
 
 ## 项目包含什么
@@ -40,7 +42,7 @@
 
 ## 本地运行
 
-最简单的方式是下载仓库后直接双击 `docs/index.html`，不需要启动服务器。
+最简单的方式是下载仓库后直接双击 `docs/index.html`；社区前三再赛入口为 `docs/finalists.html`，都不需要启动服务器。
 
 如果希望使用自己的账号重新生成音频：
 
@@ -49,6 +51,7 @@ npm install
 cp .env.example .env.local
 # 只在本地填写 .env.local，严禁提交
 npm run generate
+npm run generate:finalists
 npm run build:site
 npm run check
 ```

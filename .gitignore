@@ -7,3 +7,4 @@ node_modules/
 Thumbs.db
 .community.local.env
 docs/community-config.js
+benchmark/finalists-status/

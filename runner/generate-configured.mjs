@@ -5,15 +5,23 @@ import WebSocket from "ws";
 
 const root = path.resolve(import.meta.dirname, "..");
 const sceneId = process.env.BENCH_SCENE_ID || "warm-service";
-const voiceDir = path.join(root, "docs", "voice", sceneId);
+const resolveFromRoot = (value) => path.isAbsolute(value) ? value : path.resolve(root, value);
+const voiceRoot = resolveFromRoot(process.env.BENCH_VOICE_ROOT || path.join("docs", "voice"));
+const voiceDir = path.join(voiceRoot, sceneId);
 fs.mkdirSync(voiceDir, { recursive: true });
 
-const env = Object.fromEntries(fs.readFileSync(path.join(root, ".env.local"), "utf8")
+const envFile = resolveFromRoot(process.env.BENCH_ENV_FILE || ".env.local");
+if (!fs.existsSync(envFile)) throw new Error(`Credential file not found: ${envFile}`);
+const env = Object.fromEntries(fs.readFileSync(envFile, "utf8")
   .split(/\r?\n/).filter((x) => x && !x.startsWith("#") && x.includes("="))
   .map((x) => [x.slice(0, x.indexOf("=")), x.slice(x.indexOf("=") + 1)]));
 
 const text = process.env.BENCH_TEXT || "您好，我已经查到您的订单了。包裹预计明天下午送达，不需要您重复提交。如果六点以后仍未收到，请在订单页面点一下“联系配送员”，我会继续帮您跟进。别着急，这件事我们一起处理。";
 const direction = process.env.BENCH_DIRECTION || "语气温暖、耐心、可信，像专业客服安抚用户，语速适中。";
+const doubaoContext = process.env.BENCH_DOUBAO_CONTEXT || `请按照以下导演要求演绎下面这句话：${direction}`;
+const mimoInstruction = process.env.BENCH_MIMO_INSTRUCTION || direction;
+const stepInstruction = process.env.BENCH_STEP_INSTRUCTION || direction;
+const stepInput = process.env.BENCH_STEP_INPUT || text;
 const gender = process.env.BENCH_GENDER === "male" ? "male" : "female";
 const emotion = process.env.BENCH_EMOTION || "neutral";
 const only = new Set((process.env.BENCH_ONLY || "").split(",").filter(Boolean));
@@ -66,7 +74,7 @@ if (env.VOLCENGINE_API_KEY && shouldRun("doubao")) await attempt("Doubao TTS 2.0
         speaker: gender === "male" ? "zh_male_m191_uranus_bigtts" : "zh_female_vv_uranus_bigtts",
         model: "seed-tts-2.0-expressive",
         audio_params: { format: "mp3", sample_rate: 24000 },
-        additions: JSON.stringify({ context_texts: [direction] }),
+        additions: JSON.stringify({ context_texts: [doubaoContext] }),
       },
     }),
   });
@@ -94,7 +102,7 @@ if (env.VOLCENGINE_API_KEY && shouldRun("doubao")) await attempt("Doubao TTS 2.0
 if (env.MIMO_API_KEY && shouldRun("mimo")) await attempt("Xiaomi MiMo V2.5", async () => {
   const body = await jsonRequest("https://api.xiaomimimo.com/v1/chat/completions", {
     method: "POST", headers: { "api-key": env.MIMO_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "mimo-v2.5-tts", messages: [{ role: "user", content: direction }, { role: "assistant", content: text }], audio: { format: "wav", voice: gender === "male" ? "苏打" : "冰糖" } }),
+    body: JSON.stringify({ model: "mimo-v2.5-tts", messages: [{ role: "user", content: mimoInstruction }, { role: "assistant", content: text }], audio: { format: "wav", voice: gender === "male" ? "苏打" : "冰糖" } }),
   });
   const audio = body.choices?.[0]?.message?.audio?.data;
   if (!audio) throw new Error("No audio returned");
@@ -102,7 +110,7 @@ if (env.MIMO_API_KEY && shouldRun("mimo")) await attempt("Xiaomi MiMo V2.5", asy
 });
 
 if (env.STEP_API_KEY && shouldRun("stepaudio")) await attempt("StepAudio 2.5", async () => {
-  const response = await fetch("https://api.stepfun.com/v1/audio/speech", { method: "POST", headers: { Authorization: `Bearer ${env.STEP_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "stepaudio-2.5-tts", voice: gender === "male" ? "magnetic-voiced-male" : "elegantgentle-female", input: text, instruction: direction, response_format: "mp3" }) });
+  const response = await fetch("https://api.stepfun.com/v1/audio/speech", { method: "POST", headers: { Authorization: `Bearer ${env.STEP_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "stepaudio-2.5-tts", voice: gender === "male" ? "magnetic-voiced-male" : "elegantgentle-female", input: stepInput, instruction: stepInstruction, response_format: "mp3" }) });
   if (!response.ok) { const b = await response.json().catch(() => ({})); throw new Error(b.message || b.error?.message || `HTTP ${response.status}`); }
   const file = path.join(voiceDir, "stepaudio.mp3"); fs.writeFileSync(file, Buffer.from(await response.arrayBuffer())); return file;
 });
@@ -198,5 +206,8 @@ if (env.IFLYTEK_APP_ID && env.IFLYTEK_API_PASSWORD && shouldRun("iflytek")) awai
   return file;
 });
 
-fs.writeFileSync(path.join(voiceDir, "generation-status.json"), JSON.stringify({ generatedAt: new Date().toISOString(), test: sceneId, text, direction, gender, emotion, results }, null, 2));
+const statusRoot = resolveFromRoot(process.env.BENCH_STATUS_ROOT || voiceRoot);
+const statusDir = path.join(statusRoot, sceneId);
+fs.mkdirSync(statusDir, { recursive: true });
+fs.writeFileSync(path.join(statusDir, "generation-status.json"), JSON.stringify({ generatedAt: new Date().toISOString(), test: sceneId, text, direction, gender, emotion, results }, null, 2));
 console.log(`\nResults: ${voiceDir}`);
